@@ -30,9 +30,10 @@ endif()
 # Application
 add_executable(search_engine
     src/main.cpp
+    src/Document.cpp
 )
 
 target_include_directories(search_engine
     PRIVATE
-        ${PROJECT_SOURCE_DIR}/include
+        ${PROJECT_SOURCE_DIR}/lib/include
 )
