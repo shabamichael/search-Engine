@@ -67,3 +67,15 @@ Represents searchable information
 - Title
 - Content
 - Metadata object
+
+Our design decision:
+- Metadata will initially be a struct because it represents a collection of related attributes.
+- Document will be a class because we want to enforce validation and protect its internal state.
+
+A document identifier should be an unsigned integer with a fixed width of 64 bits.
+
+This gives us a large identifier range:
+\[
+0 \text{ to } 2^{64}-1
+\]
+We will reserve zero as an invalid document identifier.

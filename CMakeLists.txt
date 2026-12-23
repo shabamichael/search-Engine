@@ -12,6 +12,7 @@ project(
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # Compiler warnings
 if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU"
@@ -30,10 +31,11 @@ endif()
 # Application
 add_executable(search_engine
     src/main.cpp
-    src/Document.cpp
+    src/core/Document.cpp
 )
 
 target_include_directories(search_engine
     PRIVATE
-        ${PROJECT_SOURCE_DIR}/lib/include
+        ${PROJECT_SOURCE_DIR}/lib/include/core/
+        ${PROJECT_SOURCE_DIR}/lib/include/
 )
