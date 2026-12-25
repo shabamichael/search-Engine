@@ -7,7 +7,17 @@ target_link_libraries(search_engine_core
         search_engine_headers
 )
 
-add_executable(search_engine main.cpp)
+add_executable(search_engine 
+    main.cpp
+    core/Document.cpp
+   )
+
+target_sources(search_engine
+  PRIVATE
+    main.cpp
+    core/Document.cpp
+)
+
 set_target_properties(search_engine PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
 )
