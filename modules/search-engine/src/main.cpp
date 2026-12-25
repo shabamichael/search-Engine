@@ -1,9 +1,8 @@
-#include "Document.h"
-#include "Metadata.h"
+#include "search/core/Document.h"
+#include "search/Metadata.h"
 
 #include <iostream>
 #include <utility>
-#include <vector>
 
 int main() {
   using namespace search::core;
@@ -32,5 +31,5 @@ int main() {
   for (const auto &tag : document.getMetadata().tags) {
     std::cout << " - " << tag << '\n';
   }
-    return 0;
+  return 0;
 }
