@@ -1,5 +1,5 @@
-#ifndef METADATA_H
-#define METADATA_H
+#ifndef SEARCH_ENGINE_METADATA_H
+#define SEARCH_ENGINE_METADATA_H
 
 #include <optional>
 #include <string>
@@ -14,4 +14,4 @@ struct Metadata {
   std::vector<std::string> tags;
 };
 
-#endif
+#endif // SEARCH_ENGINE_METADATA_H

@@ -62,7 +62,7 @@
                 },
 
                 "clangd.arguments": [
-                    "--compile-commands-dir=${workspaceFolder}/build/debug",
+                    "--compile-commands-dir=${workspaceFolder}/build/gcc",
                     "--background-index",
                     "--completion-style=detailed",
                     "--header-insertion=iwyu",
@@ -71,7 +71,7 @@
                 ],
 
                 "cmake.configureOnOpen": true,
-                "cmake.buildDirectory": "${workspaceFolder}/build/debug",
+                "cmake.buildDirectory": "${workspaceFolder}/build/gcc",
                 "cmake.generator": "Ninja",
                 "cmake.ctest.defaultConfig": "Debug"
             }
