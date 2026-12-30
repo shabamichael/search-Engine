@@ -5,6 +5,7 @@ add_subdirectory(test)
 # Your application library
 add_library(search_engine_core STATIC
     src/core/Document.cpp
+    src/core/DocumentRepository.cpp
 )
 
 
@@ -16,12 +17,14 @@ target_link_libraries(search_engine_core
 add_executable(search_engine 
     src/main.cpp
     src/core/Document.cpp
+    src/core/DocumentRepository.cpp
    )
 
 target_sources(search_engine
   PRIVATE
     src/main.cpp
     src/core/Document.cpp
+    src/core/DocumentRepository.cpp
 )
 
 set_target_properties(search_engine PROPERTIES
