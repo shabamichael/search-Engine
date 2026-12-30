@@ -13,6 +13,7 @@ if(BUILD_TESTING)
 
     add_executable(search_engine_tests
         DocumentTests.cpp
+        DocumentRepositoryTests.cpp
     )
 
     target_link_libraries(search_engine_tests

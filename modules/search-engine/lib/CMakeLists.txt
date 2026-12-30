@@ -7,6 +7,8 @@ target_sources(search_engine_headers
         FILES
             include/search/Metadata.h
             include/search/core/Document.h
+            include/search/core/DocumentRepository.h
+
 )
 
 target_include_directories(search_engine_headers
