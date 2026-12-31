@@ -1,5 +1,20 @@
 # Unit testing
 include(CTest)
+include(GoogleTest)
+
+ add_executable(DocumentRepositoryTests
+        DocumentTests.cpp
+        DocumentRepositoryTests.cpp
+    )
+
+
+    target_link_libraries(DocumentRepositoryTests
+        PRIVATE
+            GTest::gtest_main
+            search_engine_core
+    )
+
+gtest_discover_tests(DocumentRepositoryTests)
 
 if(BUILD_TESTING)
     include(FetchContent)
@@ -11,16 +26,7 @@ if(BUILD_TESTING)
 
     FetchContent_MakeAvailable(googletest)
 
-    add_executable(search_engine_tests
-        DocumentTests.cpp
-        DocumentRepositoryTests.cpp
-    )
 
-    target_link_libraries(search_engine_tests
-        PRIVATE
-            GTest::gtest_main
-            search_engine_core
-    )
 
     add_test(NAME search_engine_tests COMMAND search_engine_tests)
 endif()
