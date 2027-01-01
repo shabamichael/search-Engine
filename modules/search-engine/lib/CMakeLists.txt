@@ -8,6 +8,7 @@ target_sources(search_engine_headers
             include/search/Metadata.h
             include/search/core/Document.h
             include/search/core/DocumentRepository.h
+            include/search/core/Tokenizer.h
 
 )
 
