@@ -86,27 +86,7 @@ Search Engine development roadmap
    - Metadata
    - Document
    - Constructors, getters and validation
-   - GoogleTest unit tests
-
-modules
-├── CMakeLists.txt
-└── search-engine
-    ├── CMakeLists.txt
-    ├── lib
-    │   ├── CMakeLists.txt
-    │   └── include
-    │       └── search
-    │           ├── core
-    │           │   └── Document.h
-    │           └── Metadata.h
-    ├── src
-    │   ├── core
-    │   │   └── Document.cpp
-    │   └── main.cpp
-    └── test
-        ├── CMakeLists.txt
-        └── DocumentTests.cpp
-        
+   - GoogleTest unit tests       
 
 2. Milestone 2 – Document management Next
    
@@ -175,8 +155,6 @@ Document N
 
 Other documents
 
-
-
 It should provide operations such as:
 Function	Responsibility
 addDocument()	Add a new document
@@ -185,27 +163,6 @@ updateDocument()	Update an existing document
 removeDocument()	Delete a document
 getAllDocuments()	Retrieve all documents
 contains()	Check whether an ID exists
-2. Suggested project structure
-You can organize the next component like this:
-modules/
-└── search-engine/
-    ├── include/
-    │   └── core/
-    │       ├── Document.hpp
-    │       ├── Metadata.hpp
-    │       └── DocumentRepository.hpp
-    │
-    ├── src/
-    │   └── core/
-    │       ├── Document.cpp
-    │       ├── Metadata.cpp
-    │       └── DocumentRepository.cpp
-    │
-    └── test/
-        ├── DocumentTests.cpp
-        ├── MetadataTests.cpp
-        └── DocumentRepositoryTests.cpp
-
 
 3. What should you test?
 Before moving to the tokenizer, write unit tests for DocumentRepository.
@@ -218,14 +175,27 @@ Some important test cases:
 - Updating a document changes its stored content.
 - Removing a document removes it from the collection.
 - Retrieving all documents returns the expected collection.
+
 4. Architectural consideration
-I recommend initially implementing DocumentRepository using an in-memory container, such as std::unordered_map.
-
-Later, you can introduce SQLite persistence behind a repository interface without making your Document class responsible for database operations.
-
 This separation is important:
 - Document represents document data.
 - DocumentRepository manages document storage and retrieval.
 - Tokenizer processes document content.
 - InvertedIndex organizes searchable terms.
 - SearchEngine coordinates searches.
+
+Milestone 3 – Tokenizer
+The Tokenizer is an important part of your search engine because it converts document content into individual searchable terms. These terms will later be used to build the inverted index.
+We will implement and test it independently before integrating it with DocumentRepository.
+
+The Search Engine is designed to search documents
+quickly and efficiently.
+
+The Tokenizer converts the text into: tokens
+1. All terms are converted to lowercase.
+2. Punctuation is removed.
+3. Repeated words are preserved.
+
+We preserve repeated words because they will eventually help calculate term frequency and search relevance.
+
+For this initial implementation, we will support ASCII letters, digits and C++ terms such as c++ and c++23. Unicode-aware tokenization can be added later.

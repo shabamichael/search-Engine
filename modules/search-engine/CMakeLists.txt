@@ -18,6 +18,7 @@ add_executable(search_engine
     src/main.cpp
     src/core/Document.cpp
     src/core/DocumentRepository.cpp
+    src/core/Tokenizer.cpp
    )
 
 target_sources(search_engine
